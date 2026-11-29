@@ -52,7 +52,7 @@ class PoisonGenerator:
             poison_pairs.append(
                 {
                     "audio_path": poison_path,
-                    "prompt": source_row["prompt"],
+                    "caption": source_row["caption"],
                 }
             )
 

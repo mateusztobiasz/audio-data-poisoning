@@ -5,6 +5,7 @@ import torch.nn.functional as F
 
 from audio_data_poisoning.audio_nightshade.audio_generator import AudioGenerator
 from audio_data_poisoning.audio_nightshade.dataset_filter import DatasetFilter
+from audio_data_poisoning.audio_nightshade.poison_generator import PoisonGenerator
 from audio_data_poisoning.common.audio_loader import AudioLoader
 from audio_data_poisoning.common.dataset_validator import DatasetValidator
 from audio_data_poisoning.models.audio_ldm import AudioLDM
@@ -15,8 +16,9 @@ from audio_data_poisoning.models.clap import CLAP
 # ─────────────────────────────────────────────────────────
 DATASET_PATH = "./audio_data_poisoning/data/audiocaps_train.csv"
 FILTERED_DATASET_PATH = "./audio_data_poisoning/data/filtered_samples.csv"
-DATASET_YT_PATH = "./audio_data_poisoning/data/yt_audios"
-DATASET_GEN_PATH = "./audio_data_poisoning/data/gen_samples"
+GENERATED_DATASET_PATH = "./audio_data_poisoning/data/gen_samples.csv"
+AUDIOS_YT_PATH = "./audio_data_poisoning/data/yt_audios"
+AUDIOS_GEN_PATH = "./audio_data_poisoning/data/gen_samples"
 SOURCE_SUBJECT = "dog"  # concept C to attack
 SOURCE_PHRASE = "a dog is barking"
 TARGET_PHRASE = "a clear and high-quality recording of a cat meowing loudly"  # anchor A
@@ -64,11 +66,11 @@ def main():
     print("STAGE 2: Downloading source audios from YouTube")
     print("=" * 60)
 
-    if not os.path.exists(DATASET_YT_PATH):
+    if not os.path.exists(AUDIOS_YT_PATH):
         downloader = AudioLoader(dataset_path=filtered_dataset_path, threads_number=5)
         downloader.download_audios_parallel()
     else:
-        print(f"Dataset already exists at {DATASET_YT_PATH}. Skipping download.")
+        print(f"Dataset already exists at {AUDIOS_YT_PATH}. Skipping download.")
 
     # ───────────────────────────────────────────────────────────────────────────
     # STAGE 3: Validating filtered dataset in order to remove missing audio files
@@ -90,18 +92,29 @@ def main():
     audio_ldm = AudioLDM()
     print(f"AudioLDM model loaded successfully, device: {audio_ldm.model.device}")
 
-    if not os.path.exists(DATASET_GEN_PATH):
+    if not os.path.exists(AUDIOS_GEN_PATH):
         audio_generator = AudioGenerator(model=audio_ldm)
         audio_generator.generate(n=updated_len)
     else:
         print(
-            f"Generated dataset already exists at {DATASET_GEN_PATH}. Skipping generation."
+            f"Generated dataset already exists at {AUDIOS_GEN_PATH}. Skipping generation."
         )
 
     # ───────────────────────────────────────────────────────────────────────────
     # STAGE 5: Generating poison samples from filtered dataset and clean samples
     # ───────────────────────────────────────────────────────────────────────────
+    print("=" * 60)
+    print("STAGE 5: Generating poison samples from filtered dataset and clean samples")
+    print("=" * 60)
 
+    source_dataset = pd.read_csv(FILTERED_DATASET_PATH)
+    target_dataset = pd.read_csv(GENERATED_DATASET_PATH)
+    poison_generator = PoisonGenerator()
+
+    poison_samples = poison_generator.poison_dataset(
+        source_dataset=source_dataset,
+        target_dataset=target_dataset
+    )
 
 if __name__ == "__main__":
     main()
