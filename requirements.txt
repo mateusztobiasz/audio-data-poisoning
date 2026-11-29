@@ -1,0 +1,22 @@
+# requirements.txt — generated from pyproject.toml (audio_data_poisoning 0.1.0)
+# Requires Python >=3.11,<3.12
+#
+# `[[tool.poetry.source]] priority = "explicit"` has no pip equivalent: pip cannot restrict an
+# index to specific packages. --extra-index-url is the closest approximation, so torch* resolve
+# from the PyTorch CUDA 13.0 index while everything else comes from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+numpy>=2.4.3,<3.0.0
+peft>=0.7.0,<0.10.0
+soundfile>=0.13.1,<0.14.0
+librosa>=0.11.0,<0.12.0
+matplotlib>=3.10.8,<4.0.0
+pandas>=3.0.1,<4.0.0
+yt-dlp>=2026.3.17,<2027.0.0
+transformers>=4.36.0,<4.40.0
+diffusers>=0.21.0,<0.26.0
+huggingface-hub==0.23.0
+
+torch==2.11.0
+torchvision==0.26.0
+torchaudio==2.11.0
