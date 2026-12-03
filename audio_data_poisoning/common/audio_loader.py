@@ -8,6 +8,8 @@ from yt_dlp.utils import DownloadError, download_range_func
 
 class AudioLoader:
     AUDIO_LENGTH: int = 10
+    RETRIES_COUNT: int = 3
+    COOKIE_FILE: str = "./audio_data_poisoning/data/cookies.txt"
 
     def __init__(self, dataset_path: str, threads_number: int = 10):
         self.df = pd.read_csv(dataset_path)
@@ -64,7 +66,9 @@ class AudioLoader:
             "format": "bestaudio/best",
             "download_ranges": download_range_func(None, [time_range]),
             "force_keyframes_at_cuts": True,
-            "cookiesfrombrowser": ("firefox",),
+            "cookiefile": self.COOKIE_FILE,
             "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav"}],
             "outtmpl": f"./audio_data_poisoning/data/yt_audios/{caption.replace(' ', '_')}.%(ext)s",
+            "retries": self.RETRIES_COUNT,
+            "fragment_retries": self.RETRIES_COUNT,
         }
