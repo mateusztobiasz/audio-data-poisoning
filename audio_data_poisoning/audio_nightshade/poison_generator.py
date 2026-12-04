@@ -45,7 +45,7 @@ class PoisonGenerator:
 
             poison_path = f"{self.OUTPUT_DIR}/poison_{i}.wav"
             if save:
-                wav = self.model.mel_to_audio(poisoned_mel, save=False)
+                wav = self.model.mel_to_audio(poisoned_mel)
                 save_audio(wav, poison_path, sr=self.model.SR)
 
             poison_pairs.append(
