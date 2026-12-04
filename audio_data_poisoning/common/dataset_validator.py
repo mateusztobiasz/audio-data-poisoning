@@ -11,7 +11,7 @@ class DatasetValidator:
         self.dataset = pd.read_csv(dataset_path)
 
     def validate(self, audio_column: str = "audio_path"):
-        paths = self.dataset[audio_column] + ".wav"
+        paths = self.dataset[audio_column]
 
         exists = paths.apply(os.path.exists)
         missing = self.dataset[~exists]

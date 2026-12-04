@@ -39,7 +39,7 @@ class DatasetFilter:
         top_samples = random.sample(top_samples, min(n_sample, len(top_samples)))
         top_samples = [
             (
-                f"{self.YT_AUDIOS_DIR}/{top_sample[0].replace(' ', '_')}",
+                f"{self.YT_AUDIOS_DIR}/{top_sample[0].replace(' ', '_')}.wav",
                 top_sample[0],
                 top_sample[1],
                 top_sample[2],
