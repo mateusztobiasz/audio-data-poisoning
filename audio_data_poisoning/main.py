@@ -8,6 +8,7 @@ from audio_data_poisoning.audio_nightshade.dataset_filter import DatasetFilter
 from audio_data_poisoning.audio_nightshade.poison_generator import PoisonGenerator
 from audio_data_poisoning.common.audio_loader import AudioLoader
 from audio_data_poisoning.common.dataset_validator import DatasetValidator
+from audio_data_poisoning.common.utils import save_audio
 from audio_data_poisoning.models.audio_ldm import AudioLDM
 from audio_data_poisoning.models.clap import CLAP
 
@@ -115,6 +116,3 @@ def main():
         source_dataset=source_dataset,
         target_dataset=target_dataset
     )
-
-if __name__ == "__main__":
-    main()

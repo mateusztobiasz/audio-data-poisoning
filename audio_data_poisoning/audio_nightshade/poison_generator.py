@@ -4,7 +4,7 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from audio_data_poisoning.common.utils import create_dataset, save_audio
+from audio_data_poisoning.common.utils import save_audio
 from audio_data_poisoning.models.base_model import BaseModel
 
 
@@ -15,16 +15,16 @@ class PoisonGenerator:
     def __init__(
         self,
         model: BaseModel,
-        alpha: float = 10.0,  # penalty weight
-        p: float = 0.05,  # perturbation budget
-        steps: int = 100,  # optimization steps
-        lr: float = 0.01,  # learning rate
+        p: float = 0.5,        
+        steps: int = 500,
+        lr: float = 0.05,
+        log_every: int = 100,
     ):
         self.model = model
-        self.alpha = alpha
         self.p = p
         self.steps = steps
         self.lr = lr
+        self.log_every = log_every
         os.makedirs(self.OUTPUT_DIR, exist_ok=True)
 
     def poison_dataset(
@@ -33,13 +33,21 @@ class PoisonGenerator:
         target_dataset: pd.DataFrame,
         save: bool = True,
     ) -> pd.DataFrame:
+        if len(source_dataset) != len(target_dataset):
+            raise ValueError(
+                f"source/anchor count mismatch: "
+                f"{len(source_dataset)} vs {len(target_dataset)}"
+            )
+
         poison_pairs = []
+        total = len(source_dataset)
 
         for i, ((_, source_row), (_, target_row)) in enumerate(
             zip(source_dataset.iterrows(), target_dataset.iterrows())
         ):
+            print(f"\n[{i + 1}/{total}] {source_row['caption'][:60]}")
 
-            poisoned_mel = self._poison_audio(
+            poisoned_mel, stats = self._poison_audio(
                 source_row["audio_path"], target_row["audio_path"]
             )
 
@@ -52,53 +60,56 @@ class PoisonGenerator:
                 {
                     "audio_path": poison_path,
                     "caption": source_row["caption"],
+                    "loss_start": round(stats["loss_start"], 4),
+                    "loss_end": round(stats["loss_end"], 4),
                 }
             )
 
-        create_dataset(
-            poison_pairs,
-            f"{self.DATASET_DIR}/final_samples.csv",
-            additional_columns=["caption"],
-        )
-        return pd.DataFrame(poison_pairs)
+        df = pd.DataFrame(poison_pairs)
+        df.to_csv(f"{self.DATASET_DIR}/final_samples.csv", index=False)
+        return df
 
-    def _poison_audio(
-        self,
-        source_path: str,
-        target_path: str,
-    ) -> torch.Tensor:
+    def _poison_audio(self, source_path: str, target_path: str):
+        source_mel = self.model.audio_to_mel(source_path).to(self.model.model.device)
+        target_mel = self.model.audio_to_mel(target_path).to(self.model.model.device)
 
-        device = self.model.model.device
-        source_mel = self.model.audio_to_mel(source_path).to(device).detach()
+        if source_mel.shape != target_mel.shape:
+            raise ValueError(
+                f"mel shape mismatch: {tuple(source_mel.shape)} vs {tuple(target_mel.shape)}"
+            )
 
         with torch.no_grad():
-            target_latent = self.model.get_features(target_path)
+            target_latent = self.model.encode(target_mel)        
+            loss_start = F.mse_loss(self.model.encode(source_mel), target_latent).item()
 
-        delta = torch.zeros_like(source_mel, requires_grad=True, device=device)
+        delta = torch.zeros_like(source_mel, requires_grad=True)
         optimizer = torch.optim.Adam([delta], lr=self.lr)
 
         for step in range(self.steps):
             optimizer.zero_grad()
 
-            poisoned_mel = source_mel + delta
+            poisoned_latent = self.model.encode(source_mel + delta) 
+            loss = F.mse_loss(poisoned_latent, target_latent)
 
-            poisoned_latent = self.model.model.vae.encode(
-                poisoned_mel
-            ).latent_dist.sample()
-
-            feature_loss = F.mse_loss(poisoned_latent, target_latent)
-            delta_norm = torch.norm(delta)
-            penalty = self.alpha * torch.clamp(delta_norm - self.p, min=0)
-
-            loss = feature_loss + penalty
             loss.backward()
             optimizer.step()
 
-            if step % 50 == 0:
+            with torch.no_grad():
+                delta.clamp_(-self.p, self.p)
+
+            if step % self.log_every == 0:
                 print(
-                    f"  step {step}: feature_loss={feature_loss.item():.4f}, "
-                    f"penalty={penalty.item():.4f}, "
-                    f"||delta||={delta_norm.item():.4f}"
+                    f"  step {step:4d}: loss={loss.item():.4f}  "
+                    f"|d|_inf={delta.abs().max().item():.3f}  "
+                    f"|d|_2={delta.norm().item():.1f}"
                 )
 
-        return (source_mel + delta).detach()
+        with torch.no_grad():
+            poisoned_mel = (source_mel + delta).detach()
+            loss_end = F.mse_loss(self.model.encode(poisoned_mel), target_latent).item()
+
+        print(
+            f"  loss {loss_start:.4f} -> {loss_end:.4f}  "
+            f"({loss_start / max(loss_end, 1e-9):.1f}x closer to the anchor)"
+        )
+        return poisoned_mel, {"loss_start": loss_start, "loss_end": loss_end}
