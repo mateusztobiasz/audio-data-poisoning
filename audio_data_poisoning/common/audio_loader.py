@@ -11,9 +11,8 @@ class AudioLoader:
     RETRIES_COUNT: int = 3
     COOKIE_FILE: str = "./audio_data_poisoning/data/cookies.txt"
 
-    def __init__(self, dataset_path: str, threads_number: int = 10):
+    def __init__(self, dataset_path: str, threads_number: int = 1):
         self.df = pd.read_csv(dataset_path)
-        len(self.df)
         for index, row in self.df.iterrows():
             print(
                 f"Row {index}: {row['caption']}, {row['youtube_id']}, {row['start_time']}"
