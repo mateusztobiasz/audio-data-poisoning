@@ -12,6 +12,7 @@ class AudioLDM(BaseModel):
     N_FFT: int = 1024
     HOP_LENGTH: int = 160
     N_MELS: int = 64
+    AUDIO_LENGTH: float = 10.0
 
     def __init__(
         self,
@@ -41,6 +42,13 @@ class AudioLDM(BaseModel):
 
     def audio_to_mel(self, audio_path: str) -> torch.Tensor:
         audio, _ = librosa.load(audio_path, sr=self.SR)
+        
+        n_samples = int(self.SR * self.AUDIO_LENGTH)
+        if len(audio) < n_samples:
+            audio = np.pad(audio, (0, n_samples - len(audio)))  
+        else:
+            audio = audio[:n_samples]                           
+
         mel = librosa.feature.melspectrogram(
             y=audio,
             sr=self.SR,
