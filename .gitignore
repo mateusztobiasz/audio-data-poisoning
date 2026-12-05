@@ -210,10 +210,13 @@ marimo/_lsp/
 __marimo__/
 
 # Data files
-*.csv
 *.wav
 *.mp3
-data/
+gen_samples/
+yt_audios/
+audioset_train.csv
+filtered_samples.csv
+gen_samples.csv
 
 # IDE files
 .vscode/
