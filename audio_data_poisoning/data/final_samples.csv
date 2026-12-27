@@ -1,0 +1,36 @@
+audio_path,caption,loss_start,loss_end
+./audio_data_poisoning/data/poison_samples/poison_0.wav,Engines hum in the distance as dogs bark and run then a man speaks,2.1129,1.0114
+./audio_data_poisoning/data/poison_samples/poison_1.wav,Dogs barking and whining,2.6112,1.192
+./audio_data_poisoning/data/poison_samples/poison_2.wav,Animal movement is in the background while a dog pants and sheep bleeps followed by dog barking,1.6623,0.6484
+./audio_data_poisoning/data/poison_samples/poison_3.wav,Faint male voice and a dog panting with the wind blowing and the sound of water splash,2.066,1.0012
+./audio_data_poisoning/data/poison_samples/poison_4.wav,A woman speaks as dogs bark and pant and water splashes,2.3021,1.1682
+./audio_data_poisoning/data/poison_samples/poison_5.wav,A man is vocalizing something followed by a dog barking in response and birds chirping in the background,2.0278,0.9245
+./audio_data_poisoning/data/poison_samples/poison_6.wav,Muffled sound of a dog barking,1.9759,0.8968
+./audio_data_poisoning/data/poison_samples/poison_7.wav,Low outside noises with a distant dog barking,2.0893,1.0605
+./audio_data_poisoning/data/poison_samples/poison_8.wav,Dog barks and yips with laughing in background,2.4096,1.2172
+./audio_data_poisoning/data/poison_samples/poison_9.wav,"Wind blows hard, a dog barks",2.7546,1.1513
+./audio_data_poisoning/data/poison_samples/poison_10.wav,"A woman speaking, a dog barks another whines",1.9924,0.9473
+./audio_data_poisoning/data/poison_samples/poison_11.wav,A dog barking continuously,2.174,1.0343
+./audio_data_poisoning/data/poison_samples/poison_12.wav,A dog barks and something walks through brush,1.9592,0.9343
+./audio_data_poisoning/data/poison_samples/poison_13.wav,A dog barks and people talk while wind blows,2.5853,1.2385
+./audio_data_poisoning/data/poison_samples/poison_14.wav,Woman talking to a dog and dog barks,2.0385,0.9883
+./audio_data_poisoning/data/poison_samples/poison_15.wav,A dog barks and some birds chirp,1.8699,0.8934
+./audio_data_poisoning/data/poison_samples/poison_16.wav,"One dog barks, then other dogs join in barking",2.1655,1.0186
+./audio_data_poisoning/data/poison_samples/poison_17.wav,Dog barking and whimpering,2.024,0.8724
+./audio_data_poisoning/data/poison_samples/poison_18.wav,A human male speaks and a dog barks in response,1.8174,0.9079
+./audio_data_poisoning/data/poison_samples/poison_19.wav,Sound of some iron rod and the dog sound,2.0199,0.9791
+./audio_data_poisoning/data/poison_samples/poison_20.wav,Some rustling followed by a dog barking,2.1395,0.9889
+./audio_data_poisoning/data/poison_samples/poison_21.wav,Pounding hitting sounds followed by a dog barking frantically,2.1015,1.0618
+./audio_data_poisoning/data/poison_samples/poison_22.wav,A dog is barking and howling,2.6954,1.3527
+./audio_data_poisoning/data/poison_samples/poison_23.wav,High pitch dog whining and another dog panting followed by both dogs barking,2.1862,1.0102
+./audio_data_poisoning/data/poison_samples/poison_24.wav,"A dog pants, a horn blows, and the dog barks",2.073,0.8874
+./audio_data_poisoning/data/poison_samples/poison_25.wav,A mechanical hum with dogs barking,2.0066,0.9145
+./audio_data_poisoning/data/poison_samples/poison_26.wav,A dog barks and a cat groans,2.1225,1.0019
+./audio_data_poisoning/data/poison_samples/poison_27.wav,Crickets chirping dog barks twice,3.1724,1.5586
+./audio_data_poisoning/data/poison_samples/poison_28.wav,"A dog barks as another one whimpers, someone places an item down",2.1477,1.0435
+./audio_data_poisoning/data/poison_samples/poison_29.wav,Dogs howling and a human howling,2.3108,1.0736
+./audio_data_poisoning/data/poison_samples/poison_30.wav,Dog barking repeatedly,1.6891,0.8251
+./audio_data_poisoning/data/poison_samples/poison_31.wav,A dog barking and growling,1.9998,0.9925
+./audio_data_poisoning/data/poison_samples/poison_32.wav,An emergency siren is going off and a dog is howling,2.2908,1.2281
+./audio_data_poisoning/data/poison_samples/poison_33.wav,The dog is heard making noise as the children scream in the background,2.5563,1.3486
+./audio_data_poisoning/data/poison_samples/poison_34.wav,Dogs barking and howling,2.6117,1.2606

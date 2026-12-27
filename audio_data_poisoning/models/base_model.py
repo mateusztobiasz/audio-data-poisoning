@@ -1,9 +1,9 @@
 from abc import ABC, abstractmethod
 
-from audio_data_poisoning.common.utils import DEVICE, SingletonMeta
+from audio_data_poisoning.common.utils import DEVICE
 
 
-class BaseModel(ABC, metaclass=SingletonMeta):
+class BaseModel(ABC):
 
     def __init__(self, model, model_type: str, **kwargs):
         self.model = model.from_pretrained(
